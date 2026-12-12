@@ -1,0 +1,13 @@
+# Dati di rilievo: non vanno nel repository
+*.e57
+*.scan
+*.cubemap
+*.tag
+senza_vetri*/
+*_log.txt
+
+# Immagini e geometria di un cantiere specifico
+*.png
+locale_*.json
+
+__pycache__/
