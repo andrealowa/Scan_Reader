@@ -7,10 +7,17 @@ Il formato `.scan` non è documentato da Leica: la lettura è stata ricavata ana
 e verificata contro le anteprime calcolate dallo scanner stesso. Dettagli in
 [docs/formato_scan.md](docs/formato_scan.md).
 
-## Requisiti
+## Installazione su un altro computer
+
+```powershell
+git clone https://github.com/andrealowa/Scan_Reader.git
+cd Scan_Reader
+pip install -r requirements.txt
+```
 
 - Windows (JPEG XR e JPEG sono decodificati con i codec di sistema, via PowerShell)
-- Python 3.10+ con `numpy`
+- Python 3.10+ con `numpy`; `open3d` serve solo per `verifiche/icp.py`
+- I dati del rilievo vanno copiati a parte: cartelle dei setup, `SetupPositions` e file `.tag`
 
 ## Strumenti
 
@@ -49,6 +56,18 @@ Scarta i punti il cui raggio attraversa una parete, tranne quelli visti dalla po
 
 Formato di `locale.json`: `angoli` (quattro punti `[x, y]` in metri nel sistema del rilievo),
 `quota_sommita_pareti`, `porta` (`parete`, `da_a_metri`, `quota_da_a`).
+
+## Verifiche
+
+Servono a controllare la lettura su un rilievo nuovo e a rifare le misure di qualità.
+Ognuna stampa un rapporto in chiaro.
+
+| Script | Cosa controlla |
+|---|---|
+| `verifiche/cubemap.py "<setup>"` | Confronta il modello geometrico con le anteprime calcolate dallo scanner |
+| `verifiche/facce_specchio.py "<setup>"` | Confronta le due facce dello specchio nella zona vista due volte |
+| `verifiche/registrazione.py "<rilievo>" 001 002` | Verifica scala e posizione di due setup collegati |
+| `verifiche/icp.py "<rilievo>" 009 014` | Prova di affinamento ICP, senza modificare nulla (richiede `open3d`) |
 
 ## Limiti
 
